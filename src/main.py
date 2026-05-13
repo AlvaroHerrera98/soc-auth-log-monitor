@@ -1,10 +1,24 @@
+import argparse
 from parser import leer_eventos
+from reports import exportar_alertas_csv
 from detections import filtrar_fallidos, contar_intentos_por_ip, clasificar_riesgo, agrupar_por_usuario_ip, detectar_success_despues_fallos, detectar_ips_externas, detectar_fuera_de_horario
 
 
 def main():
 
-    ruta = "logs/sample_auth_logs.csv"
+    parser = argparse.ArgumentParser(
+        description="SOC Authentication Log Monitor"
+    )
+
+    parser.add_argument(
+        "--file",
+        required=True,
+        help="Path to authentication log CSV file"
+    )
+
+    args = parser.parse_args()
+
+    ruta = args.file
 
     # 1. leer eventos
     eventos = leer_eventos(ruta)
@@ -44,6 +58,16 @@ def main():
     for alerta in alertas_success:
         print(alerta)
 
+    todas_alertas = (
+        alertas_externas +
+        alertas_horario +
+        alertas_success
+    )
+
+    exportar_alertas_csv(
+        todas_alertas,
+        "reports/alertas.csv"
+    )
     # 3. imprimir resultados
     #print("Eventos Fallidos:")
     #for evento in fallidos:

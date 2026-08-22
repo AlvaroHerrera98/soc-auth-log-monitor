@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 reports/
 .env
+
+# Local Codex and Obsidian workspace configuration
+AGENTS.md
+AI/
+.obsidian/
